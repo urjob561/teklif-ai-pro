@@ -16,7 +16,8 @@ def hdr(tok=None):
     return h
 
 def tr_temizle(metin):
-    return str(metin).translate(str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU"))
+    t = str(metin).translate(str.maketrans("çğıöşüÇĞİÖŞÜ—–•‘’“”₺", "cgiosuCGIOSU--*''\"\"T"))
+    return t.encode("latin-1", "ignore").decode("latin-1")
 
 def kayit(e, s):
     if not e or not s or len(s.strip()) < 6: return "⚠️ Geçerli bir e-posta ve en az 6 haneli şifre girin."
