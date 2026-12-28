@@ -79,7 +79,7 @@ def teklif_hazirla(firma, musteri, baslik, kapsam, fiyatlar, sure, o):
     ok, msj, o = hak_kontrol(o)
     if not ok: return msj, None, o
     if not firma or not musteri or not kapsam: return "⚠️ Lütfen Firma Adı, Müşteri Adı ve İş Kapsamı alanlarını doldurun.", None, o
-    prompt = f"Sen kıdemli bir Kurumsal Satış Direktörüsün. Resmi ve ikna edici Kurumsal Fiyat Teklifi hazırla:\nFirma: {firma}\nMüşteri: {musteri}\nBaşlık: {baslik}\nKapsam: {kapsam}\nFiyatlar: {fiyatlar}\nSüre/Ödeme: {sure}"
+    prompt = f"Sen kıdemli bir Kurumsal Satış Direktörüsün. Resmi ve ikna edici Kurumsal Fiyat Teklifi hazırla. ASLA [İlgili Kişi] veya [Tutar] gibi köşeli parantezli boşluk bırakma; verilen bilgilerle doğrudan müşteriye gönderilmeye hazır eksiksiz metin yaz:\nFirma: {firma}\nMüşteri: {musteri}\nBaşlık: {baslik}\nKapsam: {kapsam}\nFiyatlar: {fiyatlar}\nSüre/Ödeme: {sure}"
     try:
         yanit = client.models.generate_content(model=MODEL, contents=prompt).text
         return f"{msj}\n\n---\n\n{yanit}", pdf_uret(firma, musteri, baslik or "Hizmet Teklifi", yanit), o
