@@ -98,14 +98,13 @@ def sozlesme_ozeti(firma, musteri, kapsam, tutar, o):
     prompt = f"{firma} ile {musteri} arasındaki '{kapsam}' işi ({tutar}) için teslimat, revize ve ödeme şartlarını içeren İş Kabul Protokolü taslağı yaz."
     try: return f"{msj}\n\n---\n\n{client.models.generate_content(model=MODEL, contents=prompt).text}", o
     except Exception as ex: return f"❌ Hata: {ex}", o
-css = "body,.gradio-container{background:#000000!important;color:#f8fafc!important}.block,.form,.tabs{background:#09090b!important;border:1px solid #1f2937!important;box-shadow:none!important}input,textarea,select{background:#09090b!important;color:#f8fafc!important;border:1px solid #334155!important}button.primary{background:#1d4ed8!important;color:#fff!important;border:none!important}.tab-nav button{background:#1e293b!important;color:#94a3b8!important;border:1px solid #334155!important;margin-right:6px!important}.tab-nav button.selected{background:#1d4ed8!important;color:#fff!important}.prose *,.markdown *,li,p,span,label,strong{color:#f8fafc!important}"
+css = "#mini-dil, #mini-dil .wrap, #mini-dil .wrap-inner, #mini-dil input, #mini-dil ul, #mini-dil li { background: #09090b !important; color: #f8fafc !important; border-color: #27272a !important; } #mini-dil { max-width: 145px !important; } body,.gradio-container{background:#000000!important;color:#f8fafc!important}.block,.form,.tabs{background:#09090b!important;border:1px solid #1f2937!important;box-shadow:none!important}input,textarea,select{background:#09090b!important;color:#f8fafc!important;border:1px solid #334155!important}button.primary{background:#1d4ed8!important;color:#fff!important;border:none!important}.tab-nav button{background:#1e293b!important;color:#94a3b8!important;border:1px solid #334155!important;margin-right:6px!important}.tab-nav button.selected{background:#1d4ed8!important;color:#fff!important}.prose *,.markdown *,li,p,span,label,strong{color:#f8fafc!important}"
 
 with gr.Blocks(title="TeklifAI Pro | Kurumsal Teklif & İhale Motoru") as app:
     
     DIL_JS = "(d)=>{const m={English:{'Giriş Yap':'Sign In','Oturum Aç':'Sign In','Kurumsal E-posta':'Business Email','Şifre':'Password','1. Kurumsal Teklif & PDF Oluşturucu':'1. Corporate Proposal & PDF','Teklif Veren Firma Adı':'Your Company','Müşteri / Kurum Adı':'Client Name','Teklif Başlığı':'Proposal Title','Teslim Süresi & Ödeme Şartı':'Delivery & Payment','Yapılacak İşin Kapsamı':'Scope of Work','Fiyat Kalemleri ve Toplam Tutar':'Pricing & Total','Kurumsal Teklifi ve PDF Dosyasını Oluştur':'Generate Proposal & PDF'},Deutsch:{'Giriş Yap':'Anmelden','Oturum Aç':'Anmelden','Kurumsal Teklifi ve PDF Dosyasını Oluştur':'Angebot & PDF erstellen'},Français:{'Giriş Yap':'Connexion','Oturum Aç':'Se connecter'},Italiano:{'Giriş Yap':'Accedi','Oturum Aç':'Accedi'},Русский:{'Giriş Yap':'Вход','Oturum Aç':'Войти'},العربية:{'Giriş Yap':'دخول','Oturum Aç':'دخول'}}[d]||{};document.querySelectorAll('label span,button').forEach(e=>{const t=e.textContent.trim();if(m[t])e.textContent=m[t];});const dt={Türkçe:['Dosyayı buraya sürükle','- veya -','Yüklemek için tıkla'],English:['Drop file here','- or -','Click to upload'],Deutsch:['Datei hierher ziehen','- oder -','Zum Hochladen klicken'],Français:['Déposez le fichier ici','- ou -','Cliquez pour télécharger'],Italiano:['Trascina il file qui','- o -','Clicca per caricare'],Русский:['Перетащите файл сюда','- или -','Нажмите для загрузки'],العربية:['اسحب الملف هنا','- أو -','انقر للتحميل']}[d]||['Drop file here','- or -','Click to upload'];document.querySelectorAll('[data-testid=dropzone] .wrap,.upload-container .wrap').forEach(el=>{const ns=Array.from(el.childNodes).filter(n=>n.nodeType===3&&n.textContent.trim());if(ns[0])ns[0].textContent=' '+dt[0]+' ';if(ns[1])ns[1].textContent=' '+dt[2]+' ';const o=el.querySelector('.or');if(o)o.textContent=dt[1];});return [d];}"
 
     st = gr.State(None)
-    dil_sec = gr.Dropdown(["Türkçe","English","Deutsch","Français","Italiano","Русский","العربية"], value="Türkçe", label="🌐 Language / Dil")
     gr.Markdown("# 🏛️ TeklifAI Pro — Kurumsal Teklif & İhale Dosyası Motoru\n*Ajanslar, inşaat/tadilat firmaları, emlak ofisleri ve KOBİ'ler için 15 saniyede PDF fiyat teklifi.*")
     with gr.Row():
         with gr.Column(scale=2):
@@ -118,7 +117,11 @@ with gr.Blocks(title="TeklifAI Pro | Kurumsal Teklif & İhale Motoru") as app:
                 npw = gr.Textbox(label="Şifre Belirleyin (En az 6 karakter)", type="password")
                 kb = gr.Button("Ücretsiz Hesap Oluştur", variant="primary")
         with gr.Column(scale=3):
-            dm = gr.Markdown("🔒 **Başlamak için giriş yapın veya ücretsiz üyelik oluşturun.**")
+            with gr.Row():
+                with gr.Column(scale=3):
+                    dm = gr.Markdown("🔒 **Başlamak için giriş yapın veya ücretsiz üyelik oluşturun.**")
+                with gr.Column(scale=1, min_width=130):
+                    dil_sec = gr.Dropdown(["Türkçe","English","Deutsch","Français","Italiano","Русский","العربية"], value="Türkçe", show_label=False, elem_id="mini-dil")
 
     with gr.Tab("1. Kurumsal Teklif & PDF Oluşturucu"):
         with gr.Row():
